@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>七视角中英打标对照 · huster03</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="review.css">
+<script defer src="example.js"></script><script defer src="review.js"></script>
+</head>
+<body>
+<header><div class="container line">
+  <div><p class="eyebrow">HUSTER03　/　MULTI-CAMERA CAPTIONS</p><h1>七视角中英打标对照</h1></div>
+  <div class="languages" role="group" aria-label="显示语言">
+    <button data-lang="both" aria-pressed="true">中英对照</button><button data-lang="chinese" aria-pressed="false">中文</button><button data-lang="english" aria-pressed="false">English</button>
+  </div>
+</div></header>
+<main class="container">
+<noscript>请开启 JavaScript 以切换七路视频和查看打标文本。</noscript>
+<section class="card dashboard" aria-label="样本与标注格式">
+  <div class="line"><div class="actions">
+    <span class="badge" data-band="target" id="mode">原创合成示例</span>
+    <strong id="title">城市会车与路边厢式货车</strong><span id="spec" class="meta"></span>
+    <select id="picker" aria-label="本地样本" hidden></select>
+  </div>
+  <div class="actions">
+    <button id="reset" hidden>返回演示</button>
+    <input type="file" id="files" accept=".jsonl,.mp4,.jpg,.webm" multiple hidden>
+    <input type="file" id="folder" multiple webkitdirectory hidden>
+    <button id="import">导入文件</button><button id="directory">导入文件夹</button>
+    <a class="repo" href="https://github.com/huster03/seven-view-caption-review" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div></div>
+  <div id="strip" hidden></div>
+  <div class="line formatrow">
+    <div class="actions" role="group" aria-label="文本格式"><button id="cosmos" aria-pressed="true">Cosmos 前缀版</button><button id="plain" aria-pressed="false">无前缀原文</button></div>
+    <span id="formatInfo" class="meta"></span>
+    <div class="actions download"><a id="bilingual" download href="bilingual.jsonl">下载中英 JSONL</a><a id="movie" download>下载当前视频</a></div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+</section>
+<div class="columns" id="comparison" data-lang="both">
+  <section class="card visual">
+    <div class="line"><h2 id="name"></h2><span class="meta" id="camid"></span></div>
+    <video id="viewer" loop muted playsinline controls preload="metadata" aria-label="当前相机视频"></video>
+    <p id="noVideo" class="meta" hidden></p>
+    <div id="cams" role="group" aria-label="选择相机"></div>
+    <div class="line"><h3>当前视角描述</h3><span class="badge" id="viewCount"></span></div>
+    <div id="view" aria-live="polite"></div>
+    <details><summary>对照全部七路标注</summary><div id="all"></div></details>
+  </section>
+  <div class="text">
+    <section class="card revised"><div class="line"><h2>全局场景描述</h2><span class="badge" id="count"></span></div>
+      <div id="global"></div>
+    </section>
+    <aside>
+      <p id="hint">试试在第 2.7 秒暂停，依次点选前视广角、右侧广角、右后视，观察橙色厢式货车。切换相机时会保留播放时间。</p>
+      <details><summary>如何查看自己的打标结果？</summary><p>选择中英 JSONL 及对应视频，或导入包含它们的文件夹。文件只在浏览器中读取，刷新即可清空。可先下载示例查看字段。</p>
+        <p>每行一条样本，包含 key、global_caption 及 view_captions。视频与封面按「样本编号-相机名.mp4」和「样本编号-相机名.jpg」命名。可同时导入 bilingual.jsonl 与 raw-bilingual.jsonl 对照两个版本。</p>
+      </details>
+    </aside>
+  </div>
+</div>
+</main>
+</body></html>
