@@ -20,3 +20,14 @@
 - 导入文件夹时，请将两份 JSONL 和对应的媒体文件放在同一目录树下，避免文件重名。
 
 也可以下载本仓库并解压，直接打开 index.html 离线查看示例。页面不依赖外部脚本。
+
+## Physical AI AV 数据流程文档
+
+| 文档 | 内容 | 下载 |
+|---|---|---|
+| [十万条实拍数据筛选复盘](docs/physicalai-av-workflows-20261225/selection.md) | 从完整性检查、画质和轨迹评分，到预训练与 SFT 分层、七路对时及跨视角投影 | [Markdown](https://github.com/huster03/seven-view-caption-review/releases/download/physicalai-av-workflows-20261225/selection.md) |
+| [七视角视频打标流程](docs/physicalai-av-workflows-20261225/captioning.md) | 从 40 个窗口试标，到分路观察、全局去重、改写验收、中英对照与训练接入 | [Markdown](https://github.com/huster03/seven-view-caption-review/releases/download/physicalai-av-workflows-20261225/captioning.md) |
+
+[打包下载两份文档](https://github.com/huster03/seven-view-caption-review/releases/download/physicalai-av-workflows-20261225/physicalai-av-workflows.zip) · [查看发布记录](https://github.com/huster03/seven-view-caption-review/releases/tag/physicalai-av-workflows-20261225)
+
+两份文档记录 2026 年 12 月的项目实验，包含方法、统计和教学示例。压缩包内只有两份 Markdown，不含实拍素材或原始标注。
